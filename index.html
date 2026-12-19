@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lacemeup | Your Beauty, Your Crown</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --cream: #fff4e9;
+    --cream2: #f6e6d7;
+    --brown: #401c0b;
+    --chocolate: #542711;
+    --light-brown: #c9a68e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* TOP BANNER */
+
+.top-banner {
+    background: var(--brown);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--cream);
+    border-bottom: 1px solid #dfc9b8;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1450px;
+    margin: auto;
+    min-height: 105px;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* BRAND LOGO AND NAME */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.logo-mark {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--brown);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #b07850;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-actions a {
+    color: var(--brown);
+    font-size: 22px;
+    text-decoration: none;
+}
+
+.login-btn {
+    background: var(--brown);
+    color: white !important;
+    padding: 12px 27px;
+    border-radius: 8px;
+    font-size: 15px !important;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: var(--brown);
+    cursor: pointer;
+}
+
+.mobile-menu {
+    display: none;
+    background: var(--cream);
+    padding: 20px;
+    border-top: 1px solid #dfc9b8;
+}
+
+.mobile-menu a {
+    display: block;
+    text-decoration: none;
+    color: var(--brown);
+    padding: 13px;
+    border-bottom: 1px solid #e5d3c4;
+    font-family: 'Playfair Display', serif;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    padding: 65px 5%;
+    display: grid;
+    grid-template-columns: 1.1fr .75fr .9fr;
+    align-items: center;
+    gap: 25px;
+    background:
+        radial-gradient(circle at 75% 50%, #f1dfcf, transparent 38%),
+        var(--cream);
+    overflow: hidden;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 85px);
+    line-height: 1.05;
+    margin-bottom: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.hero-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 36px);
+    margin-bottom: 22px;
+}
+
+.hero-text p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.features {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.feature {
+    border: 1px solid #d9bda6;
+    border-radius: 15px;
+    padding: 14px 12px;
+    text-align: center;
+    min-width: 95px;
+    font-size: 12px;
+}
+
+.feature .symbol {
+    font-size: 25px;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: var(--chocolate);
+    color: white;
+    padding: 17px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.explore-btn:hover {
+    background: #7a4428;
+    transform: translateY(-3px);
+}
+
+/* STYLES CAROUSEL */
+
+.styles-box {
+    background: #fffaf5;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #5b321c20;
+    text-align: center;
+}
+
+.styles-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: var(--chocolate);
+    margin-bottom: 18px;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: var(--cream2);
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0;
+}
+
+.carousel-controls button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--brown);
+    color: var(--brown);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.carousel-controls button:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9bda6;
+    cursor: pointer;
+    border: none;
+}
+
+.dot.active {
+    background: var(--brown);
+}
+
+/* HERO MODEL */
+
+.hero-model img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 180px 180px 20px 20px;
+    background: var(--cream2);
+}
+
+/* GALLERY SECTION */
+
+.gallery-section {
+    padding: 90px 6%;
+    background: #f8ebdf;
+    text-align: center;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #886750;
+    margin-bottom: 45px;
+    font-style: italic;
+}
+
+.gallery {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 20px #401c0b15;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* SOCIAL SECTION */
+
+.social-section {
+    background: var(--brown);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.social-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #b9957d;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.social-icons a svg {
+    width: 25px;
+    height: 25px;
+}
+
+.social-icons a:hover {
+    background: white;
+    color: var(--brown);
+    transform: translateY(-5px);
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: #f6e5d6;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.newsletter p {
+    margin-bottom: 22px;
+}
+
+.newsletter form {
+    display: flex;
+    max-width: 550px;
+    margin: auto;
+    gap: 10px;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #c9a68e;
+    border-radius: 30px;
+    background: white;
+    outline: none;
+}
+
+.newsletter button {
+    border: none;
+    background: var(--brown);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #301307;
+    color: white;
+    padding: 30px 5%;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-family: 'Playfair Display', serif;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-model {
+        display: none;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .features {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        min-height: 75px;
+        padding: 10px 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+        gap: 7px;
+    }
+
+    .logo-mark {
+        width: 35px;
+        height: 35px;
+    }
+
+    .logo span {
+        font-size: 10px;
+    }
+
+    .nav-links,
+    .login-btn {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 15px;
+    }
+
+    .top-banner {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+        gap: 40px;
+    }
+
+    .hero-text h1 {
+        font-size: 55px;
+    }
+
+    .hero-text h2 {
+        font-size: 25px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+    }
+
+    .styles-box {
+        max-width: 420px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .carousel-image {
+        height: 350px;
+    }
+
+    .gallery-section {
+        padding: 65px 5%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .gallery-item img {
+        height: 240px;
+    }
+
+    .newsletter form {
+        flex-direction: column;
+    }
+
+    .newsletter button {
+        width: 100%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item img {
+        height: 190px;
+    }
+
+    .feature {
+        min-width: 75px;
+        padding: 10px 7px;
+        font-size: 10px;
+    }
+
+    .hero-text h1 {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-banner">
+    Look Good &nbsp; • &nbsp; Feel Good &nbsp; • &nbsp; Be You
+</div>
+
+<header>
+<nav class="navbar">
+
+    <div class="logo">
+
+        <!-- LACEMEUP LOGO IMAGE -->
+        <img
+            src="images/lacemeup-logo.jpeg"
+            class="logo-mark"
+            alt="Lacemeup logo">
+
+        <div class="logo-text">
+            Lacemeup
+            <span>Your Beauty, Your Crown.</span>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="product.html">Product</a>
+        <a href="style.html">Style</a>
+        <a href="store.html">Store</a>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="nav-actions">
+        <a href="search.html" aria-label="Search">⌕</a>
+        <a href="cart.html" aria-label="Cart">🛒</a>
+        <a href="login.html" class="login-btn">Login</a>
+
+        <button class="menu-btn" onclick="toggleMenu()"
+        aria-label="Open menu">☰</button>
+    </div>
+
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="product.html">Product</a>
+    <a href="style.html">Style</a>
+    <a href="store.html">Store</a>
+    <a href="about.html">About Us</a>
+    <a href="login.html">Login</a>
+</div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>Lacemeup</h1>
+
+        <h2>Your Beauty, Your Crown.</h2>
+
+        <p>
+            Premium Wigs, Rebam & More —<br>
+            For Your Ultimate Beauty
+        </p>
+
+        <div class="features">
+            <div class="feature">
+                <span class="symbol">♛</span>
+                Premium Quality
+            </div>
+
+            <div class="feature">
+                <span class="symbol">♢</span>
+                Long Lasting
+            </div>
+
+            <div class="feature">
+                <span class="symbol">〰</span>
+                Trendy Styles
+            </div>
+
+            <div class="feature">
+                <span class="symbol">♡</span>
+                Feel Beautiful
+            </div>
+        </div>
+
+        <a href="#gallery" class="explore-btn">
+            Explore More →
+        </a>
+
+    </div>
+
+    <!-- STYLES CAROUSEL -->
+
+    <div class="styles-box" id="styles">
+
+        <h2>Our Styles</h2>
+
+        <img
+            src="images/style-1.jpeg"
+            id="carouselImage"
+            class="carousel-image"
+            alt="Lacemeup wig style">
+
+        <div class="carousel-controls">
+            <button onclick="changeSlide(-1)"
+            aria-label="Previous picture">‹</button>
+
+            <button onclick="changeSlide(1)"
+            aria-label="Next picture">›</button>
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+    </div>
+
+    <!-- SEPARATE SEVENTH IMAGE -->
+
+    <div class="hero-model">
+        <img src="images/hero-model.jpeg"
+        alt="Lacemeup featured wig style">
+    </div>
+
+</section>
+
+<!-- SIX PICTURES: SAME SIX USED IN THE CAROUSEL -->
+
+<section class="gallery-section" id="gallery">
+
+    <h2 class="section-heading">Discover Our Beauty</h2>
+
+    <p class="section-subtitle">
+        Elegance, confidence and beauty in every style.
+    </p>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="images/style-1.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/style-2.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/style-3.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/style-4.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/style-5.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/style-6.jpeg" alt="Lacemeup beauty collection">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section class="social-section">
+
+    <h2>FIND US ON</h2>
+
+    <div class="social-icons">
+
+        <!-- FACEBOOK -->
+        <a href="#" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1
+                c0-.9.3-1.5 1.6-1.5h1.6V3.9
+                c-.8-.1-1.7-.2-2.5-.2
+                -2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.7v8z"/>
+            </svg>
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a href="#" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1"
+                fill="currentColor" stroke="none"/>
+            </svg>
+        </a>
+
+        <!-- TIKTOK -->
+        <a href="#" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.6 8.2a6.8 6.8 0 0 1-4.2-1.5v8.1
+                a5.8 5.8 0 1 1-5-5.7v3
+                a2.8 2.8 0 1 0 2 2.7V2h3
+                a4 4 0 0 0 4.2 3.7z"/>
+            </svg>
+        </a>
+
+        <!-- WHATSAPP -->
+        <a href="#" target="_blank" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3
+                A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1
+                l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9
+                c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1
+                -.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8
+                c-.2-.3.2-.3.6-1 .1-.2 0-.4 0-.5
+                s-.5-1.2-.7-1.6c-.2-.4-.4-.3-.5-.3h-.5
+                c-.2 0-.5.1-.7.3s-.9.9-.9 2.1
+                1 2.4 1.1 2.6a9 9 0 0 0 3.5 3.1
+                c1.3.6 1.8.7 2.4.6.4-.1 1.4-.6 1.6-1.2
+                s.2-1.1.1-1.2-.2-.2-.4-.3z"/>
+            </svg>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+    <h2>Stay Beautiful With Lacemeup</h2>
+
+    <p>
+        Subscribe for updates, new arrivals and exclusive offers.
+    </p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email"
+        placeholder="Enter your email address"
+        required>
+
+        <button type="submit">Subscribe</button>
+    </form>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="copyright">
+            Lacemeup © 2026
+        </div>
+
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="cookies.html">Cookie Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+// SIX SHARED STYLE PICTURES
+
+const slides = [
+    "images/style-1.jpeg",
+    "images/style-2.jpeg",
+    "images/style-3.jpeg",
+    "images/style-4.jpeg",
+    "images/style-5.jpeg",
+    "images/style-6.jpeg"
+];
+
+let currentSlide = 0;
+
+const carouselImage = document.getElementById("carouselImage");
+const dotsContainer = document.getElementById("dots");
+
+function showSlide(index) {
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    carouselImage.src = slides[currentSlide];
+
+    const dots = document.querySelectorAll(".dot");
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+    });
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+}
+
+// CREATE SIX NAVIGATION DOTS
+
+slides.forEach((slide, index) => {
+
+    const dot = document.createElement("button");
+
+    dot.className = "dot";
+
+    dot.setAttribute("aria-label", "Show style " + (index + 1));
+
+    dot.addEventListener("click", () => showSlide(index));
+
+    dotsContainer.appendChild(dot);
+
+});
+
+showSlide(0);
+
+// NEWSLETTER DEMO
+
+function subscribe(event) {
+    event.preventDefault();
+
+    alert("Thank you for your interest in Lacemeup!");
+
+}
+
+</script>
+
+</body>
+</html>
