@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lacemeup | Our Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #fff4e9;
+    --brown: #401c0b;
+    --chocolate: #542711;
+    --light-brown: #c9a68e;
+}
+
+body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--light-brown);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--brown);
+}
+
+/* PRODUCT SECTION */
+
+.products-section {
+    padding: 65px 7% 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #806451;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.product-card {
+    background: white;
+    padding: 12px 12px 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(64,28,11,0.06);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 18px;
+}
+
+/* PRODUCT NAME */
+
+.product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--chocolate);
+    margin-bottom: 9px;
+}
+
+/* PRICE */
+
+.price {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 17px;
+}
+
+/* BUY BUTTON */
+
+.buy-btn {
+    display: inline-block;
+    background: var(--brown);
+    color: white;
+    text-decoration: none;
+    padding: 11px 28px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: var(--light-brown);
+    color: var(--brown);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--brown);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px 7%;
+        gap: 20px;
+        box-shadow: 0 8px 12px rgba(0,0,0,0.05);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .products-section {
+        padding: 45px 5% 65px;
+    }
+
+    .section-heading h1 {
+        font-size: 30px;
+    }
+
+    .products-grid {
+        gap: 22px 12px;
+    }
+
+    .product-card {
+        padding: 8px 8px 16px;
+    }
+
+    .product-name {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 14px;
+    }
+
+    .buy-btn {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">Lacemeup</a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="style.html">Style</a>
+        <a href="store.html">Store</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</header>
+
+
+<section class="products-section">
+
+    <div class="section-heading">
+        <h1>Our Products</h1>
+        <p>Discover beauty, quality and elegance in every piece.</p>
+    </div>
+
+    <div class="products-grid">
+
+        <!-- PRODUCT 1 -->
+        <div class="product-card">
+            <img src="images/product-1.jpeg" alt="2 by 6 Closure Bone Straight Wig">
+            <h2 class="product-name">2×6 Closure Bone Straight<br>10 Inches</h2>
+            <p class="price">₦135,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%202%C3%976%20Closure%20Bone%20Straight%2010%20Inches%20wig%20priced%20at%20%E2%82%A6135%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+            <img src="images/product-2.jpeg" alt="5 by 5 Pixie Curl Wig">
+            <h2 class="product-name">5×5 Pixie Curl<br>16 Inches</h2>
+            <p class="price">₦180,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%205%C3%975%20Pixie%20Curl%2016%20Inches%20wig%20priced%20at%20%E2%82%A6180%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+            <img src="images/product-3.jpeg" alt="5 by 5 Bone Straight Wig">
+            <h2 class="product-name">5×5 Bone Straight<br>10 Inches</h2>
+            <p class="price">₦160,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%205%C3%975%20Bone%20Straight%2010%20Inches%20wig%20priced%20at%20%E2%82%A6160%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="product-card">
+            <img src="images/product-4.jpeg" alt="Closure Loose Deep Wave Wig">
+            <h2 class="product-name">5×5 Closure Loose Deep Wave<br>18 Inches</h2>
+            <p class="price">₦200,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%205%C3%975%20Closure%20Loose%20Deep%20Wave%2018%20Inches%20wig%20priced%20at%20%E2%82%A6200%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 5 -->
+        <div class="product-card">
+            <img src="images/product-5.jpeg" alt="Closure Body Wave Wig">
+            <h2 class="product-name">5×5 Closure Body Wave<br>16 Inches</h2>
+            <p class="price">₦190,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%205%C3%975%20Closure%20Body%20Wave%2016%20Inches%20wig%20priced%20at%20%E2%82%A6190%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 6 -->
+        <div class="product-card">
+            <img src="images/product-6.jpeg" alt="Frontal Pixie Curl Wig">
+            <h2 class="product-name">13×4 Frontal Pixie Curl<br>18 Inches</h2>
+            <p class="price">₦220,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%2013%C3%974%20Frontal%20Pixie%20Curl%2018%20Inches%20wig%20priced%20at%20%E2%82%A6220%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 7 -->
+        <div class="product-card">
+            <img src="images/product-7.jpeg" alt="Closure Deep Wave Wig">
+            <h2 class="product-name">5×5 Closure Deep Wave<br>16 Inches</h2>
+            <p class="price">₦185,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%205%C3%975%20Closure%20Deep%20Wave%2016%20Inches%20wig%20priced%20at%20%E2%82%A6185%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+        <!-- PRODUCT 8 -->
+        <div class="product-card">
+            <img src="images/product-8.jpeg" alt="Closure Bounce Curl Wig">
+            <h2 class="product-name">2×6 Closure Bounce Curl<br>14 Inches</h2>
+            <p class="price">₦175,000</p>
+            <a class="buy-btn" href="https://wa.me/2348130997912?text=Hello%20Lacemeup%2C%20I%20am%20interested%20in%20the%202%C3%976%20Closure%20Bounce%20Curl%2014%20Inches%20wig%20priced%20at%20%E2%82%A6175%2C000." target="_blank">BUY NOW</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 Lacemeup. Your Beauty, Your Crown.
+</footer>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
