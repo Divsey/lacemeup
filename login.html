@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Lacemeup</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --cream: #fff4e9;
+    --cream2: #f6e6d7;
+    --brown: #401c0b;
+    --chocolate: #542711;
+    --light-brown: #c9a68e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+.top-banner {
+    background: var(--chocolate);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ead8c8;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--light-brown);
+}
+
+.login-nav {
+    background: var(--chocolate);
+    color: white;
+    padding: 9px 20px;
+    border-radius: 25px;
+}
+
+.menu {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.login-section {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px 32px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(64, 28, 11, 0.08);
+    text-align: center;
+}
+
+.login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #8b776a;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddcabc;
+    border-radius: 6px;
+    background: #fffaf6;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+.input-group input:focus {
+    border-color: var(--chocolate);
+}
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: var(--chocolate);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.main-btn:hover {
+    background: var(--brown);
+}
+
+.switch-text {
+    font-size: 12px;
+    margin-top: 22px;
+    color: #806e61;
+}
+
+.switch-text button {
+    border: none;
+    background: none;
+    color: var(--chocolate);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.account-info {
+    background: var(--cream);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.account-info strong {
+    color: var(--chocolate);
+}
+
+.logout-btn {
+    margin-top: 18px;
+    padding: 10px 25px;
+    background: transparent;
+    color: var(--chocolate);
+    border: 1px solid var(--chocolate);
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+footer {
+    background: var(--chocolate);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 11px;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 105px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 1px solid #ead8c8;
+        z-index: 10;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .login-card {
+        padding: 35px 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-banner">
+    LOOK GOOD • FEEL GOOD • BE YOU
+</div>
+
+<header>
+    <a href="index.html" class="logo">
+        Lacemeup
+        <span>YOUR BEAUTY, YOUR CROWN</span>
+    </a>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="product.html">Product</a>
+        <a href="style.html">Style</a>
+        <a href="about.html">About Us</a>
+        <a href="login.html" class="login-nav">Login</a>
+    </nav>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="login-section">
+
+    <div class="login-card">
+
+        <h1 id="formTitle">Welcome Back</h1>
+
+        <p class="subtitle" id="formSubtitle">
+            Login to your Lacemeup account
+        </p>
+
+        <form id="accountForm">
+
+            <div class="input-group">
+                <label for="email">Gmail Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your Gmail address"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="main-btn" id="submitBtn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="switch-text" id="switchText">
+            Don't have an account?
+            <button type="button" onclick="switchMode()">
+                Create Account
+            </button>
+        </p>
+
+        <p class="message" id="message"></p>
+
+        <div id="loggedInArea" style="display:none;">
+
+            <div class="account-info">
+                <strong>ACCOUNT STATUS: LOGGED IN</strong>
+                <p>Welcome to Lacemeup 🤎</p>
+                <p id="accountEmail"></p>
+            </div>
+
+            <button class="main-btn" onclick="goHome()">
+                Return to Homepage
+            </button>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Lacemeup © 2026. Your Beauty, Your Crown.
+</footer>
+
+<script>
+
+let isSignup = false;
+
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+}
+
+function switchMode() {
+    isSignup = !isSignup;
+
+    document.getElementById("formTitle").textContent =
+        isSignup ? "Create Account" : "Welcome Back";
+
+    document.getElementById("formSubtitle").textContent =
+        isSignup
+        ? "Join the Lacemeup beauty community"
+        : "Login to your Lacemeup account";
+
+    document.getElementById("submitBtn").textContent =
+        isSignup ? "Create Account" : "Login";
+
+    document.getElementById("switchText").innerHTML =
+        isSignup
+        ? 'Already have an account? <button type="button" onclick="switchMode()">Login</button>'
+        : 'Don\'t have an account? <button type="button" onclick="switchMode()">Create Account</button>';
+
+    document.getElementById("message").textContent = "";
+}
+
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+document.getElementById("accountForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (!email.endsWith("@gmail.com")) {
+        message.style.color = "red";
+        message.textContent = "Please enter a valid Gmail address.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.textContent = "Password must be at least 6 characters.";
+        return;
+    }
+
+    const hashedPassword = await hashPassword(password);
+
+    let accounts = JSON.parse(localStorage.getItem("lacemeupAccounts")) || [];
+
+    if (isSignup) {
+
+        const existingAccount = accounts.find(account => account.email === email);
+
+        if (existingAccount) {
+            message.style.color = "red";
+            message.textContent = "This Gmail already has an account. Please login.";
+            return;
+        }
+
+        accounts.push({
+            email: email,
+            password: hashedPassword
+        });
+
+        localStorage.setItem("lacemeupAccounts", JSON.stringify(accounts));
+
+        localStorage.setItem("lacemeupLoggedIn", email);
+
+        message.style.color = "green";
+        message.textContent = "Account created successfully!";
+
+        setTimeout(goHome, 1200);
+
+    } else {
+
+        const account = accounts.find(
+            account =>
+                account.email === email &&
+                account.password === hashedPassword
+        );
+
+        if (!account) {
+            message.style.color = "red";
+            message.textContent = "Incorrect Gmail or password. Please try again.";
+            return;
+        }
+
+        localStorage.setItem("lacemeupLoggedIn", email);
+
+        message.style.color = "green";
+        message.textContent = "Welcome back to Lacemeup 🤎";
+
+        setTimeout(goHome, 1200);
+    }
+
+});
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+function logout() {
+    localStorage.removeItem("lacemeupLoggedIn");
+    window.location.reload();
+}
+
+// Check whether a customer is already logged in
+
+const loggedInEmail = localStorage.getItem("lacemeupLoggedIn");
+
+if (loggedInEmail) {
+
+    document.getElementById("formTitle").textContent = "Welcome Back 🤎";
+
+    document.getElementById("formSubtitle").textContent =
+        "You are already logged into Lacemeup.";
+
+    document.getElementById("accountForm").style.display = "none";
+    document.getElementById("switchText").style.display = "none";
+
+    document.getElementById("loggedInArea").style.display = "block";
+
+    document.getElementById("accountEmail").textContent =
+        "Account: " + loggedInEmail;
+
+}
+
+</script>
+
+</body>
+</html>
